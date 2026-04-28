@@ -3,19 +3,21 @@ version: 0.2
 phases:
   install:
     runtime-versions:
-      python: 3.10
+      python: 3.9
     commands:
+      - echo "Installing required packages..."
+      - yum install -y zip
       - pip install bandit
 
   pre_build:
     commands:
       - echo "Running Security Scan..."
-      - bandit -r . -f txt || true
+      - bandit -r lambda_function.py -f txt || true
 
   build:
     commands:
       - echo "Packaging application..."
-      - zip -r function.zip .
+      - zip function.zip lambda_function.py
 
 artifacts:
   files:
